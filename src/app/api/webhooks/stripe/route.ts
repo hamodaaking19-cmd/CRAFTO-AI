@@ -5,7 +5,7 @@ import Stripe from 'stripe'
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const body = await request.text()
     const signature = request.headers.get('stripe-signature')
 
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
 }
 
 async function handleCheckoutCompleted(
-  supabase: ReturnType<typeof createClient>,
+  supabase: Awaited<ReturnType<typeof createClient>>,
   session: Stripe.Checkout.Session
 ) {
   const orderId = session.metadata?.order_id
@@ -117,7 +117,7 @@ async function handleCheckoutCompleted(
 }
 
 async function handleCheckoutExpired(
-  supabase: ReturnType<typeof createClient>,
+  supabase: Awaited<ReturnType<typeof createClient>>,
   session: Stripe.Checkout.Session
 ) {
   const orderId = session.metadata?.order_id
@@ -136,7 +136,7 @@ async function handleCheckoutExpired(
 }
 
 async function handlePaymentFailed(
-  supabase: ReturnType<typeof createClient>,
+  supabase: Awaited<ReturnType<typeof createClient>>,
   paymentIntent: Stripe.PaymentIntent
 ) {
   const orderId = paymentIntent.metadata?.order_id
