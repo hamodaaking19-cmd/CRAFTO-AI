@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --color-nahdi-950: #16072B;
+  --color-nahdi-900: #2E1065;
+  --color-nahdi-800: #4C1D95;
+  --color-nahdi-700: #5B21B6;
+  --color-nahdi-600: #6D28D9;
+  --color-nahdi-500: #7C3AED;
+  --color-nahdi-400: #8B5CF6;
+  --color-nahdi-300: #A78BFA;
+  --color-nahdi-200: #DDD6FE;
+  --color-nahdi-100: #EDE9FE;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0D061A;
+  color: #F8FAFC;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Custom Component Classes */
+.glass-panel {
+  background: rgba(30, 12, 62, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(46, 16, 101, 0.45) 0%, rgba(22, 7, 43, 0.85) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: #A78BFA;
+  box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.45);
+}
+
+.nahdi-gradient {
+  background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #9333EA 100%);
+}
+
+.nahdi-text-gradient {
+  background: linear-gradient(to right, #C4B5FD, #A855F7, #F472B6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #16072B;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #6D28D9;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Patterns */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+}
+
+/* Animation utilities */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Selection and Focus */
+::selection {
+  background-color: #7C3AED;
+  color: white;
+}
+:focus-visible {
+  outline: 2px solid #8B5CF6;
+  outline-offset: 2px;
+}
+
+/* Custom inputs */
+input[type="checkbox"], input[type="radio"] {
+  accent-color: #7C3AED;
+}
+input, select, textarea {
+  @apply bg-nahdi-950/90 border border-nahdi-500/30 text-white rounded-xl transition-all px-3 py-2;
+}
+input:focus, select:focus, textarea:focus {
+  @apply outline-none border-nahdi-400 ring-2 ring-nahdi-500/30;
+}
+
+/* Reusable Buttons */
+.btn-primary {
+  @apply px-6 py-3 rounded-xl text-white font-bold shadow-lg transition-all;
+  background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #9333EA 100%);
+}
+.btn-primary:hover {
+  @apply scale-[1.02];
+}
+.btn-secondary {
+  @apply px-6 py-3 rounded-xl text-white font-bold border border-nahdi-400/40 transition-all;
+  background: rgba(30, 12, 62, 0.55);
+  backdrop-filter: blur(16px);
+}
+.btn-secondary:hover {
+  @apply bg-nahdi-800/60;
+}
+.btn-ghost {
+  @apply px-4 py-2 rounded-lg bg-nahdi-900/90 text-nahdi-200 border border-nahdi-500/30 text-sm font-semibold transition-all;
+}
+.btn-ghost:hover {
+  @apply bg-nahdi-800 text-white;
 }
