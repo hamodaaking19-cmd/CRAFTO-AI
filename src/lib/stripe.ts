@@ -1,7 +1,7 @@
 import Stripe from 'stripe'
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2024-12-18.acacia',
+  apiVersion: '2026-11-18', // تحديث الإصدار
   typescript: true,
 })
 
@@ -22,9 +22,9 @@ export function convertUSDtoCurrency(usdAmount: number, currency: string): numbe
     EUR: 0.92,
   }
   const rate = rates[currency] || 1
-  return Math.round(usdAmount * rate * 100) // Stripe expects amounts in cents/smallest unit
+  return Math.round(usdAmount * rate * 100)
 }
 
-export function getStripeCurrency(currency: string): Stripe.Currency {
-  return (CURRENCY_MAPPING[currency] || 'usd') as Stripe.Currency
+export function getStripeCurrency(currency: string): string {
+  return CURRENCY_MAPPING[currency] || 'usd'
 }
