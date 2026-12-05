@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { JsonLd } from '@/components/JsonLd'
+import { CartProvider } from '@/components/cart/CartProvider'
+import { CartDrawer } from '@/components/cart/CartDrawer'
+import { Navbar } from '@/components/layout/Navbar'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
@@ -60,12 +63,15 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
-        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         <JsonLd />
       </head>
       <body className="bg-nahdi-950 text-white min-h-screen flex flex-col selection:bg-nahdi-500 selection:text-white">
-        {children}
+        <CartProvider>
+          <Navbar />
+          <CartDrawer />
+          {children}
+        </CartProvider>
       </body>
     </html>
   )

@@ -1,0 +1,30 @@
+
+> crafto-ai-platform@0.1.0 dev
+> next dev
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.16.0.2:3000
+- Environments: .env
+✓ Ready in 1602ms
+⚠ `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.ts to protect your application from malicious users.
+✓ Running next.config.ts took 284ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+ GET / 200 in 2.2s (next.js: 1876ms, proxy.ts: 8ms, application-code: 267ms)
+ GET /api/templates?limit=8&sort=featured 200 in 1658ms (next.js: 311ms, proxy.ts: 29ms, application-code: 1318ms)
+ GET /api/templates?limit=8&sort=featured 200 in 271ms (next.js: 11ms, proxy.ts: 5ms, application-code: 254ms)
+ GET /auth/signup 200 in 190ms (next.js: 167ms, proxy.ts: 3ms, application-code: 21ms)
+ GET /auth/signup 200 in 32ms (next.js: 9ms, proxy.ts: 4ms, application-code: 19ms)
+ GET /auth/signup 200 in 86ms (next.js: 60ms, proxy.ts: 5ms, application-code: 21ms)
+ GET /auth/login 200 in 75ms (next.js: 53ms, proxy.ts: 4ms, application-code: 17ms)
+ GET /admin 200 in 599ms (next.js: 57ms, proxy.ts: 512ms, application-code: 30ms)
+ GET / 200 in 506ms (next.js: 15ms, proxy.ts: 474ms, application-code: 18ms)
+ GET /api/templates?limit=8&sort=featured 200 in 443ms (next.js: 10ms, proxy.ts: 136ms, application-code: 297ms)
+ GET /api/templates?limit=8&sort=featured 200 in 305ms (next.js: 8ms, proxy.ts: 135ms, application-code: 161ms)

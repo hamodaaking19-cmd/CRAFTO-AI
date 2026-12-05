@@ -104,6 +104,7 @@ export default function Home() {
     try {
       const response = await fetch('/api/templates?limit=8&sort=featured')
       const data = await response.json()
+      console.log('Templates API Response:', data) // أضفنا هذا السطر للتحقق
       if (data.templates) {
         setTemplates(data.templates)
       }
@@ -251,6 +252,10 @@ export default function Home() {
             <button onClick={scrollToMarketplace} className="px-8 py-4 rounded-2xl glass-panel hover:bg-nahdi-800/60 text-white font-bold text-sm sm:text-base border border-nahdi-400/40 transition-all flex items-center gap-2.5">
               <i className="fa-solid fa-wand-magic-sparkles text-nahdi-300"></i>
               <span>Generate Custom Concept</span>
+            </button>
+            <button onClick={() => window.location.href = '/auth/login'} className="px-8 py-4 rounded-2xl nahdi-gradient text-white font-bold text-sm sm:text-base shadow-xl shadow-nahdi-600/40 hover:scale-[1.02] transition-all flex items-center gap-2.5">
+              <span>Sign In</span>
+              <i className="fa-solid fa-arrow-up-right-from-square"></i>
             </button>
           </div>
 

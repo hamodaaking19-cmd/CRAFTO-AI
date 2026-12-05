@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Disallow private/admin areas
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /settings/
+Disallow: /_next/
+Disallow: /*.json$
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10
