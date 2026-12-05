@@ -2,18 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-
-interface CartItem {
-  id: string
-  title: string
-  categoryName: string
-  priceUSD: number
-  framework: string
-}
+import { useCart } from '@/components/cart/CartProvider'
 
 export default function CheckoutPage() {
   const router = useRouter()
-  const [cart, setCart] = useState<CartItem[]>([])
+  const { cart, clearCart } = useCart()
   const [loading, setLoading] = useState(true)
   const [processing, setProcessing] = useState(false)
   const [currency, setCurrency] = useState<'USD' | 'SAR' | 'AED' | 'JOD' | 'EUR'>('USD')
@@ -27,8 +20,6 @@ export default function CheckoutPage() {
   } as const
 
   useEffect(() => {
-    // In a real app, fetch cart from context/localStorage
-    // For now, simulate empty cart
     setLoading(false)
   }, [])
 
@@ -37,7 +28,7 @@ export default function CheckoutPage() {
     return `${curr.symbol}${Math.round(usd * curr.rate).toLocaleString()}`
   }
 
-  const subtotal = cart.reduce((sum, item) => sum + item.priceUSD, 0)
+  const subtotal = cart.reduce((sum, item) => sum + item.priceUsd, 0)
 
   const handleCheckout = async () => {
     if (cart.length === 0) return
@@ -117,7 +108,7 @@ export default function CheckoutPage() {
                         <h3 className="font-bold text-white">{item.title}</h3>
                         <p className="text-xs text-nahdi-300">{item.categoryName} • {item.framework}</p>
                       </div>
-                      <span className="font-display font-bold text-lg text-white">{formatPrice(item.priceUSD)}</span>
+                      <span className="font-display font-bold text-lg text-white">{formatPrice(item.priceUsd)}</span>
                     </div>
                   ))}
                 </div>
